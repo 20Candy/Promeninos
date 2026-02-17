@@ -11156,7 +11156,7 @@ textarea.form-control {
   }
 }
 
-/* Historias que inspiran - tarjeta expandible Frijol y Mango */
+/* Historias que inspiran - tarjeta expandible con tap/click (responsive) */
 .historias-section .historias-card {
   max-width: 320px;
   margin: 0 auto;
@@ -11166,7 +11166,7 @@ textarea.form-control {
   transition: max-width 0.5s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease;
   background: #fff;
 }
-.historias-section .historias-card:hover {
+.historias-section .historias-card.is-expanded {
   max-width: 100%;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
 }
@@ -11185,8 +11185,9 @@ textarea.form-control {
   justify-content: flex-start;
   background: #fff;
   transition: opacity 0.25s ease;
+  cursor: pointer;
 }
-.historias-card:hover .historias-card-preview {
+.historias-card.is-expanded .historias-card-preview {
   opacity: 0;
   pointer-events: none;
   position: absolute;
@@ -11232,14 +11233,68 @@ textarea.form-control {
   pointer-events: none;
   transition: opacity 0.35s ease 0.1s, visibility 0s linear 0.4s;
 }
-.historias-card:hover .historias-card-expanded {
+.historias-card-expanded .historias-hero-wrap {
+  position: relative;
+}
+.historias-card.is-expanded .historias-card-expanded {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
   transition: opacity 0.35s ease 0.15s, visibility 0s linear 0s;
 }
-.historias-card:hover .historias-card-inner {
+.historias-card.is-expanded .historias-card-inner {
   min-height: 380px;
+}
+/* En escritorio con mouse: hover también despliega la card */
+@media (min-width: 769px) and (hover: hover) {
+  .historias-section .historias-card:hover {
+    max-width: 100%;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  }
+  .historias-card:hover .historias-card-preview {
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+  }
+  .historias-card:hover .historias-card-expanded {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity 0.35s ease 0.15s, visibility 0s linear 0s;
+  }
+  .historias-card:hover .historias-card-inner {
+    min-height: 380px;
+  }
+}
+.historias-card-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 10;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
+  color: #333;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+.historias-card-close:hover {
+  background: #91444D;
+  color: #fff;
+  transform: scale(1.08);
+}
+.historias-card-close span {
+  font-size: 18px;
+  line-height: 1;
 }
 .historias-hero-wrap {
   flex: 0 0 42%;
@@ -11345,28 +11400,42 @@ textarea.form-control {
   color: #555;
   flex: 1;
 }
+/* En móvil: card ocupa ancho completo y al expandir se despliega hacia abajo */
 @media (max-width: 768px) {
   .historias-section .historias-card {
     max-width: 100%;
   }
-  .historias-section .historias-card:hover {
+  .historias-section .historias-card.is-expanded {
     max-width: 100%;
+  }
+  .historias-card.is-expanded .historias-card-inner {
+    min-height: auto;
   }
   .historias-card-expanded {
     flex-direction: column;
     min-height: auto;
+  }
+  /* Solo cuando está expandida: contenido en flujo para que la card crezca hacia abajo */
+  .historias-card.is-expanded .historias-card-expanded {
+    position: relative;
   }
   .historias-hero-wrap {
     flex: none;
     min-width: 100%;
   }
   .historias-card-hero {
-    min-height: 220px;
+    min-height: 320px;
   }
   .historias-card-content {
     padding: 1.25rem;
   }
   .historias-carousel .item img {
     max-height: 120px;
+  }
+  .historias-card-close {
+    top: 8px;
+    right: 8px;
+    width: 40px;
+    height: 40px;
   }
 }

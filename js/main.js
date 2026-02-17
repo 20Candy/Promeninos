@@ -85,6 +85,15 @@
 			$hero.attr('data-hero-index', idx).css('background-image', 'url(' + historiasImages[idx] + ')');
 			if ($carousel.length && $carousel.data('owl.carousel')) $carousel.trigger('to.owl.carousel', idx);
 		});
+		/* Tap/click para desplegar la card (responsive: en móvil se despliega hacia abajo) */
+		$('.historias-card-preview').on('click', function () {
+			$(this).closest('.historias-card').addClass('is-expanded');
+		});
+		$('.historias-card-close').on('click', function (e) {
+			e.preventDefault();
+			e.stopPropagation();
+			$(this).closest('.historias-card').removeClass('is-expanded');
+		});
 	};
 	carousel();
 
