@@ -1,6 +1,10 @@
 # macOS
 .DS_Store
 
+# Dependencias y build
+node_modules/
+dist/
+
 # Editor / IDE
 .idea/
 .vscode/

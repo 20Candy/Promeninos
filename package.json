@@ -1,0 +1,1 @@
+{"name":"promeninos","version":"1.0.0","description":"Sitio web Pet Sitting / Promeninos — plantilla estática con Vite","type":"module","scripts":{"dev":"vite","build":"vite build","preview":"vite preview","styles":"sass scss/style.scss css/style.css --no-source-map"},"devDependencies":{"sass":"^1.69.0","vite":"^6.0.1"}}

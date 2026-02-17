@@ -54,7 +54,37 @@
 				}
 			}
 		});
-
+		$('.historias-carousel').owlCarousel({
+			loop: true,
+			margin: 8,
+			nav: false,
+			dots: true,
+			items: 3,
+			responsive: {
+				0: { items: 2 },
+				576: { items: 3 },
+				768: { items: 4 }
+			}
+		});
+		var historiasImages = ['images/frijo-mango-1.png', 'images/frijo-mango-2.png', 'images/frijo-mango-3.png', 'images/frijo-mango-4.png'];
+		$('.historias-hero-prev').on('click', function () {
+			var $card = $(this).closest('.historias-card');
+			var $hero = $card.find('[data-hero-image]');
+			var $carousel = $card.find('.historias-carousel');
+			var idx = parseInt($hero.attr('data-hero-index') || '0', 10);
+			idx = (idx - 1 + historiasImages.length) % historiasImages.length;
+			$hero.attr('data-hero-index', idx).css('background-image', 'url(' + historiasImages[idx] + ')');
+			if ($carousel.length && $carousel.data('owl.carousel')) $carousel.trigger('to.owl.carousel', idx);
+		});
+		$('.historias-hero-next').on('click', function () {
+			var $card = $(this).closest('.historias-card');
+			var $hero = $card.find('[data-hero-image]');
+			var $carousel = $card.find('.historias-carousel');
+			var idx = parseInt($hero.attr('data-hero-index') || '0', 10);
+			idx = (idx + 1) % historiasImages.length;
+			$hero.attr('data-hero-index', idx).css('background-image', 'url(' + historiasImages[idx] + ')');
+			if ($carousel.length && $carousel.data('owl.carousel')) $carousel.trigger('to.owl.carousel', idx);
+		});
 	};
 	carousel();
 
