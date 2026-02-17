@@ -2763,10 +2763,17 @@ textarea.form-control {
 }
 
 @media (max-width: 768px) {
+	.gallery-collage-section {
+		padding-top: 1.5rem;
+		padding-bottom: 2rem;
+	}
+
 	.gallery-collage {
 		grid-template-columns: repeat(2, 1fr);
-		gap: 0.75rem;
+		grid-auto-rows: minmax(130px, 1fr);
+		gap: 0.5rem;
 		max-width: 100%;
+		padding: 0.5rem 0;
 	}
 
 	.collage-size-l {
@@ -2779,11 +2786,80 @@ textarea.form-control {
 	}
 
 	.collage-photo {
-		min-height: 120px;
+		min-height: 130px;
+		aspect-ratio: 1;
+	}
+
+	.collage-size-l .collage-photo {
+		aspect-ratio: 16/10;
+		min-height: 140px;
 	}
 
 	.collage-rotate-r,
 	.collage-rotate-l {
 		transform: rotate(0deg);
+	}
+
+	// En móvil mostrar siempre la info (no hay hover en touch)
+	.collage-photo::after {
+		opacity: 0.6;
+	}
+
+	.collage-name,
+	.collage-type,
+	.collage-status {
+		opacity: 1;
+		transform: translateY(0);
+	}
+
+	.collage-item:hover .collage-photo {
+		transform: none;
+	}
+
+	.collage-name {
+		font-size: 0.95rem;
+		bottom: 2.5rem;
+	}
+
+	.collage-type {
+		opacity: 1;
+		bottom: 1.25rem;
+		font-size: 0.75rem;
+	}
+
+	.collage-status {
+		opacity: 1;
+		bottom: 0.35rem;
+		font-size: 0.7rem;
+		padding: 0.15rem 0.4rem;
+	}
+}
+
+@media (max-width: 480px) {
+	.gallery-collage-section {
+		padding-left: 0.5rem;
+		padding-right: 0.5rem;
+	}
+
+	.gallery-collage {
+		grid-template-columns: 1fr;
+		grid-auto-rows: minmax(220px, auto);
+		gap: 0.75rem;
+	}
+
+	.collage-size-s,
+	.collage-size-m,
+	.collage-size-l {
+		grid-column: span 1;
+		grid-row: span 1;
+	}
+
+	.collage-photo {
+		min-height: 220px;
+		aspect-ratio: 4/3;
+	}
+
+	.collage-name {
+		font-size: 1rem;
 	}
 }
